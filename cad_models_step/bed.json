@@ -1,0 +1,238 @@
+{
+ "name": "bed",
+ "units": "m",
+ "up": "+y",
+ "front": "+z",
+ "ops": [
+  {
+   "part": "leg_bl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.75,
+     0.0,
+     -0.95
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.1
+  },
+  {
+   "part": "leg_fl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.75,
+     0.0,
+     0.95
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.1
+  },
+  {
+   "part": "leg_br",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.75,
+     0.0,
+     -0.95
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.1
+  },
+  {
+   "part": "leg_fr",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.75,
+     0.0,
+     0.95
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.1
+  },
+  {
+   "part": "frame",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.1,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.6,
+    "d": 2.0
+   },
+   "distance": 0.24
+  },
+  {
+   "part": "mattress",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.33999999999999997,
+     0.02
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.54,
+    "d": 1.94
+   },
+   "distance": 0.18
+  },
+  {
+   "part": "headboard",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.0,
+     -1.02
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.6,
+    "d": 0.06
+   },
+   "distance": 1.1
+  },
+  {
+   "part": "footboard",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.0,
+     1.02
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.6,
+    "d": 0.05
+   },
+   "distance": 0.6
+  },
+  {
+   "part": "pillow_l",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.38,
+     0.5199999999999999,
+     -0.78
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.6,
+    "d": 0.35
+   },
+   "distance": 0.1
+  },
+  {
+   "part": "pillow_r",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.38,
+     0.5199999999999999,
+     -0.78
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.6,
+    "d": 0.35
+   },
+   "distance": 0.1
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "name": "table",
+ "units": "m",
+ "up": "+y",
+ "front": "+z",
+ "ops": [
+  {
+   "part": "leg_bl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.54,
+     0.0,
+     -0.29
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.72
+  },
+  {
+   "part": "leg_fl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.54,
+     0.0,
+     0.29
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.72
+  },
+  {
+   "part": "leg_br",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.54,
+     0.0,
+     -0.29
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.72
+  },
+  {
+   "part": "leg_fr",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.54,
+     0.0,
+     0.29
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.06,
+    "d": 0.06
+   },
+   "distance": 0.72
+  },
+  {
+   "part": "top",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.72,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.2,
+    "d": 0.7
+   },
+   "distance": 0.05
+  },
+  {
+   "part": "apron_front",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.63,
+     0.3
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.02,
+    "d": 0.02
+   },
+   "distance": 0.08
+  },
+  {
+   "part": "apron_back",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.63,
+     -0.3
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.02,
+    "d": 0.02
+   },
+   "distance": 0.08
+  }
+ ]
+}

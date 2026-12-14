@@ -1,0 +1,215 @@
+{
+ "name": "bookshelf",
+ "units": "m",
+ "up": "+y",
+ "front": "+z",
+ "ops": [
+  {
+   "part": "side_l",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.435,
+     0.0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.03,
+    "d": 0.3
+   },
+   "distance": 1.8
+  },
+  {
+   "part": "side_r",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.435,
+     0.0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.03,
+    "d": 0.3
+   },
+   "distance": 1.8
+  },
+  {
+   "part": "top",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     1.7700000000000002,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.9,
+    "d": 0.3
+   },
+   "distance": 0.03
+  },
+  {
+   "part": "bottom",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.8400000000000001,
+    "d": 0.3
+   },
+   "distance": 0.08
+  },
+  {
+   "part": "back",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.0,
+     -0.145
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.8400000000000001,
+    "d": 0.01
+   },
+   "distance": 1.8
+  },
+  {
+   "part": "shelf_1",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.44,
+     0.005
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.8400000000000001,
+    "d": 0.29
+   },
+   "distance": 0.02
+  },
+  {
+   "part": "shelf_2",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.79,
+     0.005
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.8400000000000001,
+    "d": 0.29
+   },
+   "distance": 0.02
+  },
+  {
+   "part": "shelf_3",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     1.14,
+     0.005
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.8400000000000001,
+    "d": 0.29
+   },
+   "distance": 0.02
+  },
+  {
+   "part": "shelf_4",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     1.49,
+     0.005
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.8400000000000001,
+    "d": 0.29
+   },
+   "distance": 0.02
+  }
+ ]
+}

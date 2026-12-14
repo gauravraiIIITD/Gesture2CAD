@@ -1,0 +1,169 @@
+{
+ "name": "almirah",
+ "units": "m",
+ "up": "+y",
+ "front": "+z",
+ "ops": [
+  {
+   "part": "plinth",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.0,
+    "d": 0.55
+   },
+   "distance": 0.1
+  },
+  {
+   "part": "body",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.09999999999999998,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.0,
+    "d": 0.55
+   },
+   "distance": 1.8
+  },
+  {
+   "part": "cornice",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     1.9,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.06,
+    "d": 0.6
+   },
+   "distance": 0.08
+  },
+  {
+   "part": "door_l",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.245,
+     0.13,
+     0.285
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.48,
+    "d": 0.02
+   },
+   "distance": 1.74
+  },
+  {
+   "part": "door_r",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.245,
+     0.13,
+     0.285
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.48,
+    "d": 0.02
+   },
+   "distance": 1.74
+  },
+  {
+   "part": "handle_l",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.04,
+     0.875,
+     0.31
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.02,
+    "d": 0.03
+   },
+   "distance": 0.25
+  },
+  {
+   "part": "handle_r",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.04,
+     0.875,
+     0.31
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.02,
+    "d": 0.03
+   },
+   "distance": 0.25
+  }
+ ]
+}

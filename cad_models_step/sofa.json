@@ -1,0 +1,238 @@
+{
+ "name": "sofa",
+ "units": "m",
+ "up": "+y",
+ "front": "+z",
+ "ops": [
+  {
+   "part": "leg_bl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.85,
+     0.0,
+     -0.35
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.05,
+    "d": 0.05
+   },
+   "distance": 0.08
+  },
+  {
+   "part": "leg_fl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.85,
+     0.0,
+     0.35
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.05,
+    "d": 0.05
+   },
+   "distance": 0.08
+  },
+  {
+   "part": "leg_br",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.85,
+     0.0,
+     -0.35
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.05,
+    "d": 0.05
+   },
+   "distance": 0.08
+  },
+  {
+   "part": "leg_fr",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.85,
+     0.0,
+     0.35
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.05,
+    "d": 0.05
+   },
+   "distance": 0.08
+  },
+  {
+   "part": "base",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.07999999999999999,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.9,
+    "d": 0.85
+   },
+   "distance": 0.26
+  },
+  {
+   "part": "cushion_l",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.4,
+     0.33999999999999997,
+     0.1
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.78,
+    "d": 0.62
+   },
+   "distance": 0.14
+  },
+  {
+   "part": "cushion_r",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.4,
+     0.33999999999999997,
+     0.1
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.78,
+    "d": 0.62
+   },
+   "distance": 0.14
+  },
+  {
+   "part": "backrest",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.33999999999999997,
+     -0.325
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 1.6,
+    "d": 0.2
+   },
+   "distance": 0.52
+  },
+  {
+   "part": "arm_l",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.875,
+     0.33999999999999997,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.15,
+    "d": 0.85
+   },
+   "distance": 0.26
+  },
+  {
+   "part": "arm_r",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.875,
+     0.33999999999999997,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.15,
+    "d": 0.85
+   },
+   "distance": 0.26
+  }
+ ]
+}

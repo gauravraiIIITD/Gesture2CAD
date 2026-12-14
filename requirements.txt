@@ -1,0 +1,5 @@
+numpy>=1.23
+scipy>=1.9
+opencv-python>=4.8
+mediapipe>=0.10.9   # webcam hand tracking
+cadquery>=2.4       # B-rep CAD models (OpenCascade); optional, falls back to primitive models

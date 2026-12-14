@@ -1,0 +1,192 @@
+{
+ "name": "chair",
+ "units": "m",
+ "up": "+y",
+ "front": "+z",
+ "ops": [
+  {
+   "part": "leg_bl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.19,
+     0.0,
+     -0.19
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.04,
+    "d": 0.04
+   },
+   "distance": 0.43
+  },
+  {
+   "part": "leg_fl",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.19,
+     0.0,
+     0.19
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.04,
+    "d": 0.04
+   },
+   "distance": 0.43
+  },
+  {
+   "part": "leg_br",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.19,
+     0.0,
+     -0.19
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.04,
+    "d": 0.04
+   },
+   "distance": 0.43
+  },
+  {
+   "part": "leg_fr",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.19,
+     0.0,
+     0.19
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.04,
+    "d": 0.04
+   },
+   "distance": 0.43
+  },
+  {
+   "part": "seat",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.43,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.46,
+    "d": 0.46
+   },
+   "distance": 0.05
+  },
+  {
+   "part": "back_post_l",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     -0.2,
+     0.48000000000000004,
+     -0.21
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.04,
+    "d": 0.04
+   },
+   "distance": 0.4
+  },
+  {
+   "part": "back_post_r",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0.2,
+     0.48000000000000004,
+     -0.21
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.04,
+    "d": 0.04
+   },
+   "distance": 0.4
+  },
+  {
+   "part": "backrest",
+   "op": "extrude",
+   "plane": {
+    "origin": [
+     0,
+     0.68,
+     -0.21
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "yaw": 0.0
+   },
+   "sketch": {
+    "type": "rect",
+    "w": 0.36,
+    "d": 0.03
+   },
+   "distance": 0.2
+  }
+ ]
+}
