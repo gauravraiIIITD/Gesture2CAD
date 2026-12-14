@@ -4,6 +4,8 @@ OpenCV drawing: webcam overlay, sketch window, correspondence window.
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import cv2
 
@@ -232,17 +234,22 @@ def _cam_to_display(P):
     return P * [1.0, -1.0, -1.0]
 
 
-def draw_sketch3d(strokes, active=None, hands=(), az=25.0, el=15.0, size=(720, 720), message=""):
-    """Rotatable 3D view of the gesture strokes (points3d, metres, camera frame)."""
+def draw_sketch3d(strokes, active=None, hands=(), az=25.0, el=15.0, size=(720, 720), message="", fitted=None):
+    """Rotatable 3D view of the gesture strokes (points3d, metres, camera frame).
+    fitted: a Match3DResult, whose CAD model is drawn where it was fitted to the strokes."""
     W, H = size
     img = np.full((H, W, 3), 250, np.uint8)
+    overlay = []
+    if fitted is not None:
+        hit = {fitted.model.parts.index(r["part"]) for r in fitted.parts if r["share"] > 0.02}
+        overlay = [(_cam_to_display(p), k, k in hit) for p, k in fitted.overlay_camera()]
     items = []
     for st in list(strokes) + list((active or {}).values()):
         if isinstance(st, dict) and len(st.get("points3d", [])) >= 2:
             items.append((_cam_to_display(st["points3d"]), hand_colour(st.get("hand", "Right"))))
     live = [(_cam_to_display(h.profile3d), hand_colour(h.key)) for h in hands
             if getattr(h, "profile3d", None) is not None]
-    pts = [p for p, _ in items] + [p for p, _ in live]
+    pts = [p for p, _ in items] + [p for p, _ in live] + [p for p, _, _ in overlay]
     put(img, "3D gesture  (drag = rotate | R auto-rotate | 0 reset view)", (10, 24), 0.55, (60, 60, 60))
     if not pts:
         put(img, "no 3D data yet: draw with the webcam (needs MediaPipe world landmarks)", (10, H // 2), 0.5,
@@ -268,6 +275,12 @@ def draw_sketch3d(strokes, active=None, hands=(), az=25.0, el=15.0, size=(720, 7
         for seg in (a, b):
             q = px(seg)
             cv2.line(img, tuple(q[0]), tuple(q[1]), (228, 228, 228), 1, cv2.LINE_AA)
+    for P, k, on in overlay:          # fitted CAD model under the strokes
+        cv2.polylines(img, [px(P).reshape(-1, 1, 2)], False,
+                      part_colour(k) if on else (190, 190, 190), 2 if on else 1, cv2.LINE_AA)
+    if fitted is not None:
+        put(img, f"fitted CAD: {fitted.model.name}  (3D match, p={fitted.ranking[0]['prob']:.2f})",
+            (10, 72), 0.55, (80, 80, 80), 1)
     # shadows on the floor, then strokes with depth shading
     for P, col in items:
         sh = P.copy()
@@ -336,21 +349,34 @@ class OrbitControl:
 def render_result(res, t=0.0, size=(1280, 720)):
     W, H = size
     img = np.full((H, W, 3), 255, np.uint8)
-    v, model, parts = res.best.view, res.model, res.model.parts
+    is3d = getattr(res, "is3d", False)
+    v = res.best.v3.view if is3d else res.best.view
+    model, parts = res.model, res.model.parts
     top = res.ranking[0]
-    put(img, f"Best match: {model.name.upper()}   p = {top['prob']:.2f}   view az={v.az:.0f} el={v.el:.0f}",
-        (15, 30), 0.8, (20, 20, 20), 2)
+    put(img, f"{'3D' if is3d else '2D'} match: {model.name.upper()}   p = {top['prob']:.2f}   "
+             f"view az={v.az:.0f} el={v.el:.0f}", (15, 30), 0.8, (20, 20, 20), 2)
 
-    # ---- left: sketch aligned on the best view, coloured by corresponding part
+    # ---- left: strokes aligned on the CAD model, coloured by corresponding part
     LW = 660
     cx, cy = LW / 2, 50 + (H - 140) / 2
     S = 0.85 * min(LW, H - 140)
-    for poly, _ in v.polylines:
-        cv2.polylines(img, [_to_px(poly, cx, cy, S).reshape(-1, 1, 2)], False, (200, 200, 200), 1, cv2.LINE_AA)
-    for c in v.sil_contours:
-        cv2.polylines(img, [_to_px(c, cx, cy, S).reshape(-1, 1, 2)], False, (140, 140, 140), 1, cv2.LINE_AA)
-    a = _to_px(res.best.aligned, cx, cy, S)
-    b = _to_px(res.point_2d, cx, cy, S)
+    if is3d:          # 3D strokes on the CAD's 3D edges, swaying left-right to show depth
+        v3 = res.best.v3
+        Rs = view_rotation(30.0 * math.sin(0.7 * t), 10.0)
+
+        def P2(X):
+            return _to_px(project(X, Rs), cx, cy, S)
+
+        for poly, _ in model.polylines(view_direction(v3.R)):
+            cv2.polylines(img, [P2(v3.model_to_norm(poly)).reshape(-1, 1, 2)], False, (195, 195, 195), 1, cv2.LINE_AA)
+        a, b = P2(res.best.aligned), P2(res.point_norm)
+    else:
+        for poly, _ in v.polylines:
+            cv2.polylines(img, [_to_px(poly, cx, cy, S).reshape(-1, 1, 2)], False, (200, 200, 200), 1, cv2.LINE_AA)
+        for c in v.sil_contours:
+            cv2.polylines(img, [_to_px(c, cx, cy, S).reshape(-1, 1, 2)], False, (140, 140, 140), 1, cv2.LINE_AA)
+        a = _to_px(res.best.aligned, cx, cy, S)
+        b = _to_px(res.point_2d, cx, cy, S)
     for j in range(0, len(a), 3):
         if res.dist[j] < 4 * res.tau:
             cv2.line(img, tuple(a[j]), tuple(b[j]), (215, 215, 215), 1, cv2.LINE_AA)
@@ -361,7 +387,8 @@ def render_result(res, t=0.0, size=(1280, 720)):
         col = part_colour(res.point_part[j]) if res.dist[j] < 2 * res.tau else (0, 0, 0)
         cv2.line(img, tuple(a[j]), tuple(a[j + 1]), col, 3, cv2.LINE_AA)
     y = H - 80
-    put(img, "Sketch strokes coloured by corresponding part (black = off-model)", (15, y), 0.5, (90, 90, 90))
+    put(img, ("3D strokes on the CAD edges (swaying to show depth), coloured by part; black = off-model" if is3d else
+              "Sketch strokes coloured by corresponding part (black = off-model)"), (15, y), 0.5, (90, 90, 90))
     x = 15
     for r in res.parts[:8]:
         k = parts.index(r["part"])
@@ -409,7 +436,11 @@ def render_result(res, t=0.0, size=(1280, 720)):
     m = res.metrics
     lines = [f"precision@tau {m['precision_at_tau']:.2f}   recall@tau {m['recall_at_tau']:.2f}   F {m['f_score']:.2f}",
              f"chamfer sketch->model {m['chamfer_sketch_to_model']:.3f}   model->sketch {m['chamfer_model_to_sketch']:.3f}",
-             f"aspect-ratio error {m['aspect_ratio_error']:.2f}   margin to 2nd {m['match_margin']:.3f}   (tau={res.tau})"]
+             f"aspect-ratio error{' (3D)' if is3d else ''} {m.get('aspect_ratio_error', m.get('aspect_ratio_error_3d', 0)):.2f}"
+             f"   margin to 2nd {m['match_margin']:.3f}   (tau={res.tau})"]
+    if is3d:
+        lines.append(f"ICP: rotation {m['icp_rotation_deg']:.0f} deg from the start view, scale x{m['icp_scale']:.2f}"
+                     "   (distances in 3D, gesture width = 1)")
     for i, line in enumerate(lines):
         put(img, line, (X0, y0 + 150 + 22 * i), 0.45, (50, 50, 50))
     return img

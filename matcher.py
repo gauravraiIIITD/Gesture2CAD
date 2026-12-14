@@ -76,6 +76,8 @@ class ViewData:
     sil: np.ndarray          # (K,2) resampled outline points
     aspect: float
     tree: cKDTree = field(default=None, repr=False)
+    centre: np.ndarray = None    # 2D normalisation of this view (projected units)
+    scale: float = 1.0
 
 
 @dataclass
@@ -145,6 +147,7 @@ def render_view(model, az: float, el: float) -> ViewData:
                  edge2d=e2n, edge3d=e3, edge_part=ep,
                  sil_contours=sil_c, sil=np.vstack(sil_c), aspect=aspect_ratio(e2n))
     v.tree = cKDTree(e2n)
+    v.centre, v.scale = centre, scale
     return v
 
 
